@@ -31,6 +31,7 @@ module.exports = {
 	output: {
 		filename: 'main.js',
 		chunkFilename: '[name].[contenthash].js',
+		publicPath: '/',
 		path: path.join(__dirname, 'public/'),
 	}
 };
