@@ -30,9 +30,10 @@ const RenderIndex = () => {
 			document.getElementById("markdown").appendChild(articleList)
 
 
-			const items = json.filter( contentAndFilename => contentAndFilename.filename !== '404.md' ).map( ({filename,title,summary}) => {
-					const link = "/page/" + filename.replace(/\.md$/,'')
-					return {link, title, summary}
+			const items = json.filter( contentAndFilename => contentAndFilename.filename !== '404.md' ).map( ({filename,title,summary,metadata,url}) => {
+					const link = url ?? "/page/" + filename.replace(/\.md$/,'') // url: external article (Qiita)
+					const date = metadata.date?.split(' ')[0] // YYYY-MM-DD only
+					return {link, title, summary, date}
 			})
 
 			createRoot(document.getElementById("articleList")).render(<ArticleList items={items}/>)

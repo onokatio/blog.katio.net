@@ -8,7 +8,7 @@ export default class ArticleList extends React.Component {
 					{
 						this.props.items.map( (item, index) => {
 						return (
-							<ArticleItem key={index} title={item.title} summary={item.summary} link={item.link} />
+							<ArticleItem key={index} title={item.title} summary={item.summary} link={item.link} date={item.date} />
 						)
 						})
 					}
