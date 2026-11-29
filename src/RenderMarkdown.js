@@ -1,6 +1,6 @@
 "use strict";
 
-import 'highlight.js/styles/solarized-dark.css'
+import 'highlight.js/styles/base16/solarized-dark.css'
 
 const RenderMarkdown = filename => {
 		return fetch('https://static.katio.net/' + filename)
@@ -35,10 +35,10 @@ const RenderMarkdown = filename => {
 			})
 			*/
 			.then ( async (text) => {
-				const { default: marked } = await import(/* webpackChunkName: "marked" */ "marked")
+				const { marked } = await import(/* webpackChunkName: "marked" */ "marked")
 				const yamlFront = await import(/* webpackChunkName: "yaml-front-matter" */ "yaml-front-matter")
 
-				const { default: hljs } = await import(/* webpackChunkName: "highlight" */ "highlight.js/lib/highlight.js")
+				const { default: hljs } = await import(/* webpackChunkName: "highlight" */ "highlight.js/lib/core")
 				const { default: lang_javascript } = await import(/* webpackChunkName: "highlight-lang-javascript" */ "highlight.js/lib/languages/javascript.js")
 				const { default: lang_shell } = await import(/* webpackChunkName: "highlight-lang-shell" */ "highlight.js/lib/languages/shell.js")
 				hljs.registerLanguage('javascript', lang_javascript)
@@ -46,7 +46,6 @@ const RenderMarkdown = filename => {
 
 				marked.setOptions({
 					langPrefix: 'hljs ',
-					highlight: (code) => hljs.highlightAuto(code).value,
 				})
 
 				const metadata = yamlFront.safeLoadFront(text)
@@ -54,6 +53,7 @@ const RenderMarkdown = filename => {
 				const html = marked(content)
 				document.getElementById("markdown").textContent = ''
 				document.getElementById("markdown").insertAdjacentHTML('afterbegin',html)
+				document.getElementById("markdown").querySelectorAll('pre code').forEach( element => hljs.highlightElement(element) )
 
 				const hackmd_title_regex = /^\n*(.+)\n=+/
 				const markdown_title_regex = /^\n*# (.+)\n/
