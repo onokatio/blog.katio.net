@@ -8,7 +8,7 @@ const RenderIndex = () => {
 		.then( (response) => response.json() )
 		.then( async (json) => {
 			const { default: React } = await import(/* webpackChunkName: "react" */ "react")
-			const { default: ReactDOM } = await import(/* webpackChunkName: "react-dom" */ "react-dom")
+			const { createRoot } = await import(/* webpackChunkName: "react-dom" */ "react-dom/client")
 
 			document.getElementById("editgithub").setAttribute("href", "https://github.com/onokatio/blog.katio.net")
 			document.getElementById("editgithub").textContent = 'Pull Request this site on github'
@@ -35,7 +35,7 @@ const RenderIndex = () => {
 					return {link, title, summary}
 			})
 
-			ReactDOM.render(<ArticleList items={items}/>, document.getElementById("articleList"))
+			createRoot(document.getElementById("articleList")).render(<ArticleList items={items}/>)
 
 			document.querySelector("meta[name='description']").setAttribute('content', '記事一覧')
 			document.querySelector("meta[property='og:description']").setAttribute('content', '記事一覧')

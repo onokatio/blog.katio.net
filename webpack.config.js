@@ -22,12 +22,13 @@ module.exports = {
 	},
 	resolve: { extensions: ["*", ".js", ".jsx"] },
 	devServer: {
-		contentBase: path.join(__dirname, 'public/'),
-		watchContentBase: true,
+		static: {
+			directory: path.join(__dirname, 'public/'),
+			watch: true,
+		},
 		historyApiFallback: true,
 	},
 	output: {
-		ecmaVersion: 2015,
 		filename: 'main.js',
 		chunkFilename: '[name].[contenthash].js',
 		path: path.join(__dirname, 'public/'),
