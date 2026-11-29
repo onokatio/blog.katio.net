@@ -94,5 +94,11 @@
 /page/466665fcf6b0f2d12aea https://qiita.com/onokatio/items/466665fcf6b0f2d12aea 301
 /page/ada23d4ff6af69a8a5df https://qiita.com/onokatio/items/ada23d4ff6af69a8a5df 301
 /page/9936034fddb723419194 https://qiita.com/onokatio/items/9936034fddb723419194 301
+/page/Yubikey https://qiita.com/onokatio/items/597ec54bd8654d3a7c25 301
+/page/dns-over-https https://qiita.com/onokatio/items/42fb4a2811600680591b 301
+/page/learn-blockchain https://qiita.com/onokatio/items/7db58947b05c17d1f44e 301
+/page/sudo-prompt https://qiita.com/onokatio/items/561d544f07c03b26f4d7 301
+/page/unix-tools https://qiita.com/onokatio/items/50fb616f71bf3c5021b9 301
+/page/when-command-fail https://qiita.com/onokatio/items/4930e4b23339edd05d47 301
 /page/* / 200
 https://blog-katio-net.netlify.com/* https://blog.katio.net/:splat 301!
