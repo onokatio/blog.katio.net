@@ -30,9 +30,12 @@ const RenderIndex = () => {
 			document.getElementById("markdown").appendChild(articleList)
 
 
-			const items = json.filter( contentAndFilename => contentAndFilename.filename !== '404.md' ).map( ({filename,title,summary}) => {
-					const link = "/page/" + filename.replace(/\.md$/,'')
-					return {link, title, summary}
+			const items = json.filter( contentAndFilename => contentAndFilename.filename !== '404.md' ).map( ({filename,title,summary,metadata,url}) => {
+					const link = url ?? "/page/" + filename.replace(/\.md$/,'') // url: external article (Qiita)
+					let date = String(metadata?.date ?? '') // not always a string (e.g. `date: 2022`)
+					if (date.endsWith('Z')) date = new Date(Date.parse(date) + 9 * 60 * 60 * 1000).toISOString() // unquoted YAML date arrives as UTC, show JST
+					date = date.split(/[ T]/)[0] // YYYY-MM-DD only
+					return {link, title, summary, date}
 			})
 
 			createRoot(document.getElementById("articleList")).render(<ArticleList items={items}/>)
