@@ -27,7 +27,7 @@
     "@babel/preset-react": "^7.10.4",
     "babel-loader": "^10.0.0",
     "css-loader": "^7.0.0",
-    "sass": "^1.108.2",
+    "sass": "^2.0.0",
     "sass-loader": "17.1.1",
     "style-loader": "4.0.0",
     "webpack": "^5.0.0-beta.26",
